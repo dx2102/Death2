@@ -338,7 +338,7 @@ void DialogueMode::draw(glm::uvec2 const &drawable_size) {
 	float textbox_x_start = view_x + 8.0f * scale;
 	float textbox_y_start = view_y + 8.0f * scale;
 	float textbox_x_end = view_x + (256.0f - 8.0f) * scale;
-	float textbox_y_end = view_y + 64.0f * scale;
+	float textbox_y_end = view_y + 72.0f * scale; // room for five lines (three long choices)
 
 	// // speaker dimensions
 	// speaker_processor.textbox_width = 10*FONT_SIZE;

@@ -23,102 +23,78 @@ VAR diary_twins = false
 VAR battle_difficulty = 3
 
 
-// -> henry
-
-
-// === henry ===
-//     ~ battle_difficulty = 3
-   
-//     ~ speaker = "Henry"
-//     { diary_henry:
-//         DIARY CONTENTS: 
-//         "Stacy and the grandbabies visited me again. 
-//         Jack turned 14 yesterday and he starts high school soon... 
-//         Alice is entering the third grade and she adores her friends. 
-//         They are both growing so big. Andrew couldn't visit because of his work. 
-//         He should spend more time with them.
-//         Stacy looks just like Dee when she was younger. 
-//         If only Dee could see them now." 
-//         ~ battle_difficulty = 1
-//     }
-//     * "It is time."
-//     { diary_henry:
-//             "'It is time'...? Ah, are you death? I can't go...
-//             I am not ready. Everyone still needs me...
-//             But you read my diary so I dont mind"
-//     - else: 
-//         "'It is time'...? Ah, are you death? I can't go...
-//         I am not ready. Everyone still needs me...
-//         But you didnt read my diary so I'll put up a fight!"
-//     } # battle
-    
-// ~ speaker = "Someone"
-// Congraulations on your first capture.
-// Hopefully it wasn't that difficuly for you.
-// I think that you'll do just fine out there.
-// Good luck.
-
-
-
-
-
 -> home 
 === home ===
 { complete_abigail && complete_keith && complete_sherry && complete_david && complete_twins:
     -> END
+- else:
+    -> next_patient
 }
 -> DONE
 
 // DIARIES: the game plays these on their own when the diary on the desk is read,
 // so a diary can be read at any time without moving the patient's conversation.
 === abigail_diary ===
-    ~ speaker = "Notebook"
-    DIARY CONTENTS:
-    This hurts!
+    ~ speaker = "Abigail's Notes"
+    "Push through the pain."
+    "One more revision."
+    "I can rest after the submission."
+    "Don't fall behind."
+    "I have worked too hard to stop now."
+    # pause
     -> DONE
 
 === sherry_diary ===
-    ~ speaker = "Notebook"
-    DIARY CONTENTS:
-    I have fought a good fight, 
-    I have finished my course, 
-    I have kept the faith:
-    henceforth there is laid up for me a crown of righteousness, 
-    which the Lord, the righteous judge, 
-    shall give me at that day: 
-    and not to me only, 
-    but unto all them also that love his appearing.
-    \-- 2 Timothy 4:7-8.
-    Every day I grow more weary. 
-    It may be time for this ol' Sherry to join the rest of my friends.
-    -> DONE
-
-=== keith_diary ===
-    ~ speaker = "Notebook"
-    DIARY CONTENTS: 
-    "finally an escape from my suffering
-    an excuse from everything in my life
-    if im here then everyone will be fine if i do nothing
-    i dont need to worry
-    i just wnat to sleep foreever
-    i can finally rest
-    im done 
-    im done im doneimdoneimdone 
-    imdoneimdoneimdoneiwanttodisappear
-    its time to disappear"
+    ~ speaker = "Sherry's Bible"
+    A handwritten note tucked between the pages:
+    "I have fought a good fight,
+    I have finished my course,
+    I have kept the faith."
+    "The Lord has carried me through every hardship.
+    I pray that when my time comes,
+    I will be ready to meet Him."
+    # pause
     -> DONE
 
 === david_diary ===
-    ~ speaker = "Notebook"
-    DIARY CONTENTS:
-    I knew I shouldnt have drank and drove.
-    I deserve this.
+    ~ speaker = "Get Well Soon Card"
+    "We love you, Daddy!"
+    "Come home soon!"
+    "We miss you!"
+    [A child's drawing of a happy family]
+    "Come home to me soon, my love."
+    [A heart outlined in glittering pink]
+    Love,
+    Julie, and the kiddies.
+    # pause
+    -> DONE
+
+=== keith_diary ===
+    ~ speaker = "Keith's Diary"
+    "Finally an escape from everything.
+    I don't have to worry anymore.
+    Nothing really matters.
+    I don't know what I'm supposed to be doing.
+    Everyone says things will get better.
+    But what if they don't?
+    I just want everything to stop."
+    # pause
     -> DONE
 
 === twins_diary ===
-    ~ speaker = "Notebook"
-    DIARY CONTENTS:
-    \-- The diary is empty \--
+    ~ speaker = "Luca's Diary"
+    "Matteo does everything for me.
+    He always looks after me.
+    I wish I could do something for him for once.
+    I hate that he has to worry about me.
+    I feel like I'm holding him back."
+    ~ speaker = "Matteo's Diary"
+    "Luca has always needed me.
+    I promised I would protect him.
+    I don't care what happens to me.
+    I just want him to have a chance to live.
+    If I could take his place, I would."
+    # pause
     -> DONE
 
 === next_patient ===
@@ -140,92 +116,244 @@ VAR battle_difficulty = 3
     ~ battle_difficulty = 3
     ~ speaker = "Abigail"
 
-    * "It is time." 
-    - "Time...? But I'm can't!"
-    - "I havent finished my dissertation."
-    - "I... I must finish. # battle
-    ~ complete_abigail = true
-    -> home
-    
+    * "It is time."
+        "Time?"
+        "But I can't!"
+        "I haven't finished my dissertation."
+        -> abigail_intro
+
+    = abigail_intro
+        { diary_abigail:
+            * "I've read your notes, it's quite impressive."
+                ~ battle_difficulty = 2
+                -> abigail_dissertation
+        }
+        * "You're worried about work on your deathbed?"
+            -> abigail_work
+        * "Death doesn't wait for life to feel fulfilled."
+            -> abigail_life
+        -> DONE
+
+    = abigail_dissertation
+        ~ speaker = "Abigail"
+        "Isn't it?"
+        "I just know I'm close to something big."
+        "Just give me a chance to prove it!"
+        "Just a little more time."
+        "At least let me publish-"
+        * "Big things take far longer than a single human's lifespan."
+            ~ speaker = "Death"
+            "Just because you don't see results immediately,"
+            "Doesn't mean the work you've put in up until now is in vain."
+            "It is just time to pass it on to someone else."
+            ~ speaker = "Abigail"
+            "Someone else..."
+            "This really is the end, isn't it?"
+            -> abigail_fight
+        * "Death is inevitable."
+            ~ speaker = "Death"
+            "It comes sooner or later."
+            "And there will always be goals left unaccomplished."
+            ~ speaker = "Abigail"
+            "But I haven't done enough."
+            "There's still so much I wanted to do."
+            -> abigail_fight
+
+    = abigail_end
+        * "Walk into the afterlife with your chin up."
+            -> abigail_fight
+        * "Yes, all things come to an end."
+            -> abigail_fight
+
+    = abigail_work
+        ~ speaker = "Abigail"
+        "Of course I am!"
+        "I spent my whole life working for this."
+        "I can't die without actually seeing it through!"
+        "What would my life have meant then?"
+        * "You don't need accolades for life to be meaningful."
+            ~ speaker = "Death"
+            "As I see it, your work has advanced your field, done or not."
+            "I guess that itself is an accolade."
+            ~ speaker = "Abigail"
+            "That gives me some peace..."
+            -> abigail_fight
+        * "You're right."
+            ~ battle_difficulty = 4
+            ~ speaker = "Death"
+            "Either way, your life must come to an end."
+            "Time to go."
+            -> abigail_fight
+
+    = abigail_life
+        ~ speaker = "Abigail"
+        "It's just that..."
+        "All my life, I've worked so hard."
+        "There's so much I missed out on."
+        "And so much I'll never get to experience."
+        * "You can experience it in your next life."
+            ~ speaker = "Death"
+            "Time to go."
+            -> abigail_fight
+        * "That doesn't mean it was in vain."
+            ~ speaker = "Death"
+            "You loved your work, didn't you?"
+            "You shouldn't regret spending your time on something you love."
+            ~ speaker = "Abigail"
+            "I guess..."
+            -> abigail_fight
+
+    = abigail_fight
+        ~ speaker = "Abigail"
+        "..." # battle
+        ~ complete_abigail = true
+        -> home
+
+
 === sherry ===
     ~ battle_difficulty = 4
     ~ speaker = "Sherry"
 
-    * "It is time." 
-    - "Ahhh my Lord, my God. The Father, Son, and The Holy Spirit."
-    - "Have you come to lead me to the afterlife?"
-    * "One can say that."
-    - "You... are not my savior."
-    - "The way you are dressed..."
-    - "... and that ferioucios weapon..!"
-    - "You... must be Satan. God cannot look like this"
-    * { diary_sherry } [You cannot see my face...] -> success
-    * { diary_sherry } [The Lord may take many forms...] -> weak
-    * { diary_sherry } [I am both, yet neither...] -> fail
-    * { not diary_sherry } -> fight
-    
-    = success
-        "Exodus 33:20... What the Lord said to Moses before he led the people to Isreal"
-        "I understand that is is you my Lord,"
-        "and that I was wrong to doubt you."
-        ~ battle_difficulty = 1
-        -> fight
+    * "It is time."
+        "Ahhh..."
+        "My Lord, my God..."
+        "The Father, The Son, and The Holy Spirit..."
+        "I wondered when this day would come."
+        "Have you come to-"
+        "Wait..."
+        "The way you are dressed..."
+        "...And that ferocious weapon!"
+        "You...must be Satan."
+        "God cannot look like this!"
+        -> sherry_intro
 
-    = weak
-        "The form for me? That is peculiar."
-        "But I shouldn't doubt God's plan..."
-        ~ battle_difficulty = 3
-        -> fight
+    = sherry_intro
+        { diary_sherry:
+            * "The Lord may take many forms..."
+                -> sherry_faith
+        }
+        * "Yes, I'm Satan."
+            -> sherry_fail
+        * "You cannot see my face..."
+            -> sherry_direct
 
-        
-    = fail
-        "That is absolutely sacriligious."
+    = sherry_fail
+        ~ speaker = "Sherry"
+        "That is absolutely sacrilegious."
         "Only a demon of Satan would conflate God and the Devil."
         ~ battle_difficulty = 5
-        -> fight
-    
-    = fight
-        "..." # battle
-        Collection Complete
+        -> sherry_fight
+
+    = sherry_faith
+        ~ speaker = "Sherry"
+        "You saw my Bible?"
+        "Those words have brought me comfort for many years."
+        "My faith has carried me through so much."
+        "I have prayed for strength, and I have received it."
+        "I only hope that I have been worthy."
+        "Exodus 33:20... What the Lord said to Moses before he led the people to Israel"
+        "I understand that it is you my Lord,"
+        "and that I was wrong to doubt you."
+        "I suppose it is finally time to rest."
+        ~ battle_difficulty = 1
+        -> sherry_fight
+
+    = sherry_direct
+        ~ speaker = "Sherry"
+        "So it is true."
+        "I had hoped I would have a little more time."
+        "But the Lord's timing is not our own."
+        "I must trust in His plan."
+        ~ battle_difficulty = 2
+        -> sherry_fight
+
+    = sherry_fight
+        ~ speaker = "Sherry"
+        "Very well."
+        "I am ready."
+        "May the Lord be with me." # battle
         ~ complete_sherry = true
         -> home
 
+
 === keith ===
     ~ battle_difficulty = 1
-    { diary_keith:
-        ~ battle_difficulty = 1
-    }
     ~ speaker = "Keith"
 
-    "...yea, sure, I'm fine with this."
-    * "...W-what?"
-    - "Youre Death right?"
-    * "One can say that."
-    - "Okay, perfect, sure, I'm good to go. So how does this thing work?"
-    * "Well I peer into your soul, the thread that connects your conciousne--"
-    - "Bro actually, I kinda dont gaf, can we just get this over with?"
-    { diary_keith: 
-        -> diary
-        - else: 
-        -> fight
+    * "It is time."
+        "..."
+        "Yea, sure."
+        "I'm fine with this."
+        "You're Death, right?"
+        "Okay, perfect. Can we just get this over with?"
+        -> keith_intro
+
+=== keith_intro ===
+    { diary_keith:
+        "You read my diary?"
+        "Well, now you know."
+        "There's not really much else to say."
     }
-    = diary
-    * "Whatever you wish."
-        -> fight
-    * "I can't reap you." 
-        -> reject
-    = fight 
-        - "..." # battle
-        Collection Complete
+    * "Life does have meaning."
+        -> keith_meaning
+    * "Perhaps life has no meaning. In the end, death is inevitable."
+        -> keith_inevitable
+    * "Think about what your absence would mean to them."
+        -> keith_people
+
+    = keith_meaning
+        ~ speaker = "Keith"
+        "Keep trying?"
+        "I've been trying."
+        "Everyone keeps telling me that things will get better."
+        "But nobody tells me how."
+        "What am I supposed to do when I can't find a reason to keep going?"
+        -> keith_decision
+
+    = keith_inevitable
+        ~ speaker = "Keith"
+        "Exactly."
+        "Everything ends eventually."
+        "So why does any of it matter?"
+        "I don't understand why everyone makes such a big deal about it."
+        "It's not like anything lasts forever."
+        -> keith_decision
+
+    = keith_people
+        ~ speaker = "Keith"
+        "You think I haven't thought about that?"
+        "I know people care."
+        "That's part of the problem."
+        "I don't want to be a burden."
+        "I don't want everyone worrying about me."
+        "I just want things to be quiet."
+        -> keith_decision
+
+    = keith_decision
+        ~ speaker = "Keith"
+        "So..."
+        "Are you going to take me?"
+        * "I will reap your soul."
+            -> keith_reap
+        * "I cannot reap you. You need medical attention, not death."
+            -> keith_spare
+
+    = keith_reap
+        ~ speaker = "Keith"
+        "..."
+        "I suppose that's what I asked for." # battle
+        Collection Complete.
         ~ complete_keith = true
         -> home
 
-    = reject
-        - "..."
-        - "Am I really that pathetic that Death himself is rejecting me?"
-        * "Well - no - you're just unwell, and need help and I cannot give you that."
-        - "... how persumptuous of you to think you know what I need."
-        - "Just leave me be."
+    = keith_spare
+        ~ speaker = "Keith"
+        "What?"
+        "You're... refusing?"
+        "You think there's something that can be done?"
+        "I don't know if I believe you."
+        "But..."
+        "I guess I don't really know what happens next."
         ~ complete_keith = true
         -> home
 
@@ -234,51 +362,101 @@ VAR battle_difficulty = 3
     ~ battle_difficulty = 2
     ~ speaker = "David"
 
-    * "It is time." 
-    - "Uwgh-- wah?"
-    "Who're youse?"
-    * "You must depart from this world"
-    - "this aint an airport."
-    { diary_david: 
-        * "Your body is weak from poison, so this will be rather trivial."
-            -> weak
-        * "Im here to bring you to your gate, sir."
-            -> success
-        * "It's not, you are in a hospital."
-            -> fail
-        - else:
-            -> fight
-    }
-    = success
-        "You are?"
-        "Perrrrrrrrfect lets fuckin go"
-        "Im always ready for a time in Cancun"
+    * "It is time."
+        "Ugh... wah?"
+        "Who're youse?"
+        "What's going on?"
+        ~ speaker = "Death"
+        "You're in a hospital, David."
+        "You were in an accident."
+        -> david_intro
+
+    = david_intro
+        ~ speaker = "David"
+        "An accident...?"
+        "Oh, ugh..."
+        "Julie...I need to tell Julie..."
+        { diary_david:
+            "What's that?"
+            "..."
+            "A card?"
+            "From my kids?"
+            "...From Julie?"
+            "Oh..."
+            "They made this for me?"
+            -> david_care
+        }
+        -> david_next
+
+    = david_care
+        * "If you cared so much about your family, why weren't you more careful?"
+            -> david_question
+        * "You left your family behind because you couldn't be bothered to pay attention!"
+            -> david_reprimand
+
+    = david_next
+        * "Julie? Is that your spouse?"
+            "Yes..."
+            "The most beautiful woman I've ever laid eyes on..."
+            "We finally made a life for ourselves."
+            "I need to let her know..."
+            -> david_acceptance
+        * "You won't be telling anyone anything."
+            ~ speaker = "Death"
+            "Your time has come."
+            "And you will depart without goodbyes."
+            -> david_acceptance
+
+    = david_question
+        ~ speaker = "David"
+        "I..."
+        "I do care about them."
+        "They're everything to me."
+        "I didn't mean for any of this to happen."
+        "I was just having a drink."
+        "I thought I was fine to drive."
+        "God..."
+        "What have I done?"
         ~ battle_difficulty = 1
-        -> fight
+        -> david_fight
 
-    = weak
-        "Im not sick, im totally fine bro"
-        "I can woalk it off."
-        "But i may have totaled my car"
-        "fuck"
-        "IthinkINeedToFindMyCarToSeeIfITotalledIt."
-        ~ battle_difficulty = 2
-        -> fight
-
-        
-    = fail
-        "Blech, hospials are so gross."
-        "Reminds me of the time I had my stomach pumped."
-        "I gotta get outta here"
+    = david_reprimand
+        ~ speaker = "David"
+        "Hey! Watch it!"
+        "I made a mistake, alright?"
+        "I wasn't thinking."
+        "I didn't think anything would happen."
+        "I thought I'd make it home."
+        "My kids..."
+        "I need to see my kids."
+        "Oh Julie..."
+        "I'm so sorry for leaving you..."
         ~ battle_difficulty = 4
-        -> fight
-    
-    = fight
-         "..." # battle
-         Collection Complete
+        -> david_fight
+
+    = david_acceptance
+        ~ speaker = "David"
+        "So that's it?"
+        "My family just has to move on?"
+        "My kids are still so young."
+        "They don't even know what's happened."
+        "I wanted to watch them grow up."
+        "Julie will have to raise them all on her own?"
+        "No, I can't do that to her!"
+        "I wanted to be a good husband..."
+        "I wanted to grow old with her."
+        "I don't know how they're supposed to do that without me."
+        ~ battle_difficulty = 2
+        -> david_fight
+
+    = david_fight
+        ~ speaker = "David"
+        "I..."
+        "I don't want to go." # battle
+        Collection Complete.
         ~ complete_david = true
         -> home
-    
+
 
 === twins ===
     ~ battle_difficulty = 3
@@ -308,10 +486,10 @@ VAR battle_difficulty = 3
     = confirmation
         "No!"
         "Who says he has to?"
-        "Luca doesnt deserve this."
+        "Luca doesn't deserve this."
         "He's already done so much for me."
-        "Ever since we were babies hes offered himself to me..."
-        * How he's lived is quite irreleveant to me.
+        "Ever since we were babies he's offered himself to me..."
+        * How he's lived is quite irrelevant to me.
             -> cold
         * I see. 
             -> medium
@@ -325,7 +503,7 @@ VAR battle_difficulty = 3
     = medium
         "..."
         "I'm really sorry Luca."
-        "Im sorry that I couldn't do anything."
+        "I'm sorry that I couldn't do anything."
         -> fight
     = warm
         "Yes..."
@@ -339,11 +517,11 @@ VAR battle_difficulty = 3
         "They're big and warm, even though we are the same size."
         "When he hugs me, everything else slips away from my mind."
         "It's like we become our own cocoon."
-        "Where we cannot see or hear anythign besides me and Luca."
+        "Where we cannot see or hear anything besides me and Luca."
         "I almost didn't notice when Mommy became quiet."
         "Haha..."
         "I didn't know how badly he was hurt until the nurses told me."
-        "...I pleaded with the doctors to share a room with him.
+        "...I pleaded with the doctors to share a room with him."
         "Because I didn't want to leave his side."
         "..."
         "I think I know who you are."
@@ -382,13 +560,13 @@ VAR battle_difficulty = 3
         
         
     = shouldnt
-        "Acutally I should, why are you talking to Luca?"
+        "Actually I should, why are you talking to Luca?"
         "Don't bother him. He's tired."
         "He just needs to sleep."
         "...He's already done a lot for me tonight."
         * He will be sleeping forever.
             -> forever
-        * A generous soul?  A pity
+        * A generous soul? A pity.
             -> warm
         
 
@@ -407,7 +585,7 @@ VAR battle_difficulty = 3
         "And how he gives me the bigger half of the cookie."
         "He's not that hurt, so you can wait."
         "..."
-        "Oh, youre not waiting."
+        "Oh, you're not waiting."
         "...Please don't do this."
         "I love my brother a lot."
         "I shouldn't have told him that I hated him yesterday."
@@ -419,7 +597,7 @@ VAR battle_difficulty = 3
     
     = fight
         "..." # battle
-        Collection Complete
+        Collection Complete.
         ~ complete_twins = true
         -> home
 
