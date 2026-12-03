@@ -25,7 +25,7 @@ VAR battle_difficulty = 3
 
 -> home 
 === home ===
-{ -complete_abigail && complete_keith && complete_sherry && complete_david && complete_twins:
+{ complete_abigail && complete_keith && complete_sherry && complete_david && complete_twins:
     -> END
 - else:
     -> next_patient
@@ -124,7 +124,7 @@ VAR battle_difficulty = 3
 
     = abigail_intro
         { diary_abigail:
-            * "I've read your notes, it's quite impressive".
+            * "I've read your notes, it's quite impressive."
                 ~ battle_difficulty = 2
                 -> abigail_dissertation
         }
@@ -142,6 +142,7 @@ VAR battle_difficulty = 3
         "Just a little more time."
         "At least let me publish-"
         * "Big things take far longer than a single human's lifespan."
+            ~ speaker = "Death"
             "Just because you don't see results immediately,"
             "Doesn't mean the work you've put in up until now is in vain."
             "It is just time to pass it on to someone else."
@@ -150,16 +151,18 @@ VAR battle_difficulty = 3
             "This really is the end, isn't it?"
             -> abigail_fight
         * "Death is inevitable."
+            ~ speaker = "Death"
             "It comes sooner or later."
             "And there will always be goals left unaccomplished."
+            ~ speaker = "Abigail"
             "But I haven't done enough."
             "There's still so much I wanted to do."
             -> abigail_fight
 
     = abigail_end
-        * Walk into the afterlife with your chin up."
+        * "Walk into the afterlife with your chin up."
             -> abigail_fight
-        * Yes, all things come to an end."
+        * "Yes, all things come to an end."
             -> abigail_fight
 
     = abigail_work
@@ -169,6 +172,7 @@ VAR battle_difficulty = 3
         "I can't die without actually seeing it through!"
         "What would my life have meant then?"
         * "You don't need accolades for life to be meaningful."
+            ~ speaker = "Death"
             "As I see it, your work has advanced your field, done or not."
             "I guess that itself is an accolade."
             ~ speaker = "Abigail"
@@ -176,22 +180,26 @@ VAR battle_difficulty = 3
             -> abigail_fight
         * "You're right."
             ~ battle_difficulty = 4
+            ~ speaker = "Death"
             "Either way, your life must come to an end."
             "Time to go."
             -> abigail_fight
 
     = abigail_life
         ~ speaker = "Abigail"
-        "It's just that.."
+        "It's just that..."
         "All my life, I've worked so hard."
         "There's so much I missed out on."
         "And so much I'll never get to experience."
-        * "You can experience it in your next life.*
+        * "You can experience it in your next life."
+            ~ speaker = "Death"
             "Time to go."
             -> abigail_fight
         * "That doesn't mean it was in vain."
+            ~ speaker = "Death"
             "You loved your work, didn't you?"
             "You shouldn't regret spending your time on something you love."
+            ~ speaker = "Abigail"
             "I guess..."
             -> abigail_fight
 
@@ -226,14 +234,15 @@ VAR battle_difficulty = 3
         }
         * "Yes, I'm Satan."
             -> sherry_fail
-        * You cannot see my face..."
+        * "You cannot see my face..."
             -> sherry_direct
 
     = sherry_fail
         ~ speaker = "Sherry"
-        "That is absolutely sacriligious."
+        "That is absolutely sacrilegious."
         "Only a demon of Satan would conflate God and the Devil."
         ~ battle_difficulty = 5
+        -> sherry_battle
 
     = sherry_faith
         ~ speaker = "Sherry"
@@ -242,8 +251,8 @@ VAR battle_difficulty = 3
         "My faith has carried me through so much."
         "I have prayed for strength, and I have received it."
         "I only hope that I have been worthy."
-        "Exodus 33:20... What the Lord said to Moses before he led the people to Isreal"
-        "I understand that is is you my Lord,"
+        "Exodus 33:20... What the Lord said to Moses before he led the people to Israel"
+        "I understand that it is you my Lord,"
         "and that I was wrong to doubt you."
         "I suppose it is finally time to rest."
         ~ battle_difficulty = 1
@@ -262,6 +271,9 @@ VAR battle_difficulty = 3
         ~ speaker = "Sherry"
         "Very well."
         "I am ready."
+        -> sherry_battle
+
+    = sherry_battle
         "May the Lord be with me." # battle
         ~ complete_sherry = true
         -> home
@@ -333,7 +345,7 @@ VAR battle_difficulty = 3
         ~ speaker = "Keith"
         "..."
         "I suppose that's what I asked for." # battle
-        Collection Complete
+        Collection Complete.
         ~ complete_keith = true
         -> home
 
@@ -357,11 +369,13 @@ VAR battle_difficulty = 3
         "Ugh... wah?"
         "Who're youse?"
         "What's going on?"
+        ~ speaker = "Death"
         "You're in a hospital, David."
         "You were in an accident."
         -> david_intro
 
     = david_intro
+        ~ speaker = "David"
         "An accident...?"
         "Oh, ugh..."
         "Julie...I need to tell Julie..."
@@ -385,12 +399,13 @@ VAR battle_difficulty = 3
 
     = david_next
         * "Julie? Is that your spouse?"
-            "Yes.."
+            "Yes..."
             "The most beautiful woman I've ever laid eyes on..."
             "We finally made a life for ourselves."
             "I need to let her know..."
             -> david_acceptance
         * "You won't be telling anyone anything."
+            ~ speaker = "Death"
             "Your time has come."
             "And you will depart without goodbyes."
             -> david_acceptance
@@ -474,10 +489,10 @@ VAR battle_difficulty = 3
     = confirmation
         "No!"
         "Who says he has to?"
-        "Luca doesnt deserve this."
+        "Luca doesn't deserve this."
         "He's already done so much for me."
-        "Ever since we were babies hes offered himself to me..."
-        * How he's lived is quite irreleveant to me.
+        "Ever since we were babies he's offered himself to me..."
+        * How he's lived is quite irrelevant to me.
             -> cold
         * I see. 
             -> medium
@@ -491,7 +506,7 @@ VAR battle_difficulty = 3
     = medium
         "..."
         "I'm really sorry Luca."
-        "Im sorry that I couldn't do anything."
+        "I'm sorry that I couldn't do anything."
         -> fight
     = warm
         "Yes..."
@@ -505,11 +520,11 @@ VAR battle_difficulty = 3
         "They're big and warm, even though we are the same size."
         "When he hugs me, everything else slips away from my mind."
         "It's like we become our own cocoon."
-        "Where we cannot see or hear anythign besides me and Luca."
+        "Where we cannot see or hear anything besides me and Luca."
         "I almost didn't notice when Mommy became quiet."
         "Haha..."
         "I didn't know how badly he was hurt until the nurses told me."
-        "...I pleaded with the doctors to share a room with him.
+        "...I pleaded with the doctors to share a room with him."
         "Because I didn't want to leave his side."
         "..."
         "I think I know who you are."
@@ -548,13 +563,13 @@ VAR battle_difficulty = 3
         
         
     = shouldnt
-        "Acutally I should, why are you talking to Luca?"
+        "Actually I should, why are you talking to Luca?"
         "Don't bother him. He's tired."
         "He just needs to sleep."
         "...He's already done a lot for me tonight."
         * He will be sleeping forever.
             -> forever
-        * A generous soul?  A pity
+        * A generous soul? A pity.
             -> warm
         
 
@@ -573,7 +588,7 @@ VAR battle_difficulty = 3
         "And how he gives me the bigger half of the cookie."
         "He's not that hurt, so you can wait."
         "..."
-        "Oh, youre not waiting."
+        "Oh, you're not waiting."
         "...Please don't do this."
         "I love my brother a lot."
         "I shouldn't have told him that I hated him yesterday."
