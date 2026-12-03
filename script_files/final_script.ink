@@ -242,7 +242,7 @@ VAR battle_difficulty = 3
         "That is absolutely sacrilegious."
         "Only a demon of Satan would conflate God and the Devil."
         ~ battle_difficulty = 5
-        -> sherry_fight
+        -> sherry_battle
 
     = sherry_faith
         ~ speaker = "Sherry"
@@ -271,6 +271,9 @@ VAR battle_difficulty = 3
         ~ speaker = "Sherry"
         "Very well."
         "I am ready."
+        -> sherry_battle
+
+    = sherry_battle
         "May the Lord be with me." # battle
         ~ complete_sherry = true
         -> home
@@ -417,7 +420,7 @@ VAR battle_difficulty = 3
         "I thought I was fine to drive."
         "God..."
         "What have I done?"
-        ~ battle_difficulty = 1
+        ~ battle_difficulty = 2
         -> david_fight
 
     = david_reprimand
@@ -446,7 +449,7 @@ VAR battle_difficulty = 3
         "I wanted to be a good husband..."
         "I wanted to grow old with her."
         "I don't know how they're supposed to do that without me."
-        ~ battle_difficulty = 2
+        ~ battle_difficulty = 1
         -> david_fight
 
     = david_fight
