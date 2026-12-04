@@ -12,8 +12,13 @@
 // Referenced https://github.com/JBenda/inkcpp for inky-c++ integration [RAHHH!]
 
 
+static std::unordered_map< std::string, std::shared_ptr<InkStory> > stories;
+
+void InkStory::reset() {
+	stories.clear();
+}
+
 std::shared_ptr<InkStory> InkStory::get(std::string const &script_file) {
-	static std::unordered_map< std::string, std::shared_ptr<InkStory> > stories;
 
 	auto found = stories.find(script_file);
 	if (found != stories.end()) return found->second;

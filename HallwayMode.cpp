@@ -450,7 +450,7 @@ void HallwayMode::draw(glm::uvec2 const &drawable_size) {
 	int hint_count = 1;
 	if (all_rooms_done()) {
 		hint_lines[0] = "Your shift is over.";
-		hint_lines[1] = "Thank you for playing!";
+		hint_lines[1] = "Thank you for playing! Hold R to restart.";
 		hint_count = 2;
 	} else if (nearby != -1) {
 		hint_lines[0] = "Press E to enter room " + std::to_string(doors[nearby].number) + ".";

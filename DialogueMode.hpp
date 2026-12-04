@@ -58,6 +58,8 @@ struct InkStory {
 
 	// script loading. 
 	static std::shared_ptr<InkStory> get(std::string const &script_file);
+	// forget all progress, the next get() loads the script again
+	static void reset();
 
 	// reading and writing the ink variables
 	// InkStory::get("prototype_script.bin")->set_var<bool>("start_abigail", true);

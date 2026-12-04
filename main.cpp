@@ -30,6 +30,7 @@
 #include "HallwayMode.hpp"
 #include "PlayMode.hpp"
 #include "SoundManager.hpp"
+#include "DialogueMode.hpp"
 #include "GP26IntroMode.hpp"
 
 
@@ -137,6 +138,10 @@ int main(int argc, char **argv) {
 	//the intro's sound is about twice as loud as the rest of the game, so turn it down to match:
 	if (intro->music) intro->music->set_volume(0.4f);
 	Mode::set_current(intro);
+	//hold R for a second to start over from the tutorial:
+	bool restart_down = false;
+	float restart_held = 0.0f;
+
 	//------------ main loop ------------
 
 	//this inline function will be called whenever the window is resized,
@@ -170,6 +175,8 @@ int main(int argc, char **argv) {
 				if (evt.type == SDL_EVENT_WINDOW_PIXEL_SIZE_CHANGED) {
 					on_resize();
 				}
+				if (evt.type == SDL_EVENT_KEY_DOWN && evt.key.key == SDLK_R) restart_down = true;
+				if (evt.type == SDL_EVENT_KEY_UP && evt.key.key == SDLK_R) restart_down = false;
 				//handle input:
 				if (Mode::current && Mode::current->handle_event(evt, window_size)) {
 					// mode handled it; great
@@ -204,6 +211,17 @@ int main(int argc, char **argv) {
 			//if frames are taking a very long time to process,
 			//lag to avoid spiral of death:
 			elapsed = std::min(0.1f, elapsed);
+
+			restart_held = restart_down ? restart_held + elapsed : 0.0f;
+			if (restart_held > 1.0f) {
+				restart_down = false;
+				InkStory::reset();
+				hallway = std::make_shared< HallwayMode >();
+				tutorial_room = std::make_shared< PlayMode >(0);
+				tutorial_room->return_to = hallway;
+				SoundManager::play_music(*SoundManager::hospital_music);
+				Mode::set_current(tutorial_room);
+			}
 
 			Mode::current->update(elapsed);
 			if (!Mode::current) break;
